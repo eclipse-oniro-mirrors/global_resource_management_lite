@@ -54,7 +54,8 @@
         },
         "build": {
             "sub_component": [
-              "//base/global/resource_management_lite/frameworks/resmgr_lite:global_resmgr"
+              "//base/global/resource_management_lite/frameworks/resmgr_lite:global_resmgr",
+              "//base/global/resource_management_lite/frameworks/native_capi:oh_resource_capi"
             ],
             "inner_kits": [
               {

@@ -18,7 +18,7 @@ if (defined(ohos_lite)) {
 }
 
 global_sources = []
-if (defined(ohos_lite) && ohos_kernel_type == "liteos_a") {
+if (defined(ohos_lite) && (ohos_kernel_type == "liteos_a" || ohos_kernel_type == "linux")) {
   global_sources += [
     "src/global.cpp",
     "src/hap_manager.cpp",
@@ -48,7 +48,7 @@ config("global_resmgr_config") {
     "//third_party/bounds_checking_function/include",
   ]
 
-  if (defined(ohos_lite) && ohos_kernel_type == "liteos_a") {
+  if (defined(ohos_lite) && (ohos_kernel_type == "liteos_a" || ohos_kernel_type == "linux")) {
     include_dirs += [
       "//third_party/zlib",
       "//third_party/zlib/contrib/minizip",
@@ -89,7 +89,7 @@ if (defined(ohos_lite)) {
       sources = global_sources
       configs += [ ":global_resmgr_config" ]
       deps = [ "//third_party/bounds_checking_function:libsec_shared" ]
-      if (ohos_kernel_type == "liteos_a") {
+      if (ohos_kernel_type == "liteos_a" || ohos_kernel_type == "linux") {
         public_deps = [
           "//base/global/i18n_lite/frameworks/i18n:global_i18n",
           "//base/hiviewdfx/hilog_lite/frameworks/featured:hilog_shared",
@@ -100,7 +100,10 @@ if (defined(ohos_lite)) {
   }
 
   lite_component("global_manager_lite") {
-    features = [ ":global_resmgr" ]
+    features = [
+      ":global_resmgr",
+      "//base/global/resource_management_lite/frameworks/native_capi:oh_resource_capi",
+    ]
   }
   group("global_resmgr_simulator") {}
 } else {
